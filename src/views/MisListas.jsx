@@ -355,7 +355,7 @@ export default function MisListas() {
   if (!uid) {
     return (
       <section className="py-4 listas-page">
-        <h1 className="fw-bold">📋 Mis listas</h1>
+        <h1 className="fw-bold">Mis listas</h1>
 
         <div className="card border-0 shadow-sm mt-4">
           <div className="card-body p-4 text-center">
