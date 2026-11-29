@@ -1,6 +1,6 @@
+
 import { NavLink } from 'react-router'
 
-// Secciones principales de ListSmart
 const secciones = [
   {
     to: '/',
@@ -14,18 +14,11 @@ const secciones = [
   },
   {
     to: '/recursos',
-    texto: 'Consultar Productos',
+    texto: 'Productos',
     icono: 'bi-search'
   },
-  {
-    to: '/perfil',
-    texto: 'Perfil',
-    icono: 'bi-person-circle'
-  }
 ]
 
-// En PC aparece como menú lateral.
-// En celular aparece como barra inferior.
 export default function BottomNav() {
   return (
     <nav
@@ -33,12 +26,8 @@ export default function BottomNav() {
       aria-label="Navegación principal"
     >
       <ul className="nav bottom-nav__items">
-
         {secciones.map((seccion) => (
-          <li
-            className="nav-item"
-            key={seccion.to}
-          >
+          <li className="nav-item" key={seccion.to}>
             <NavLink
               to={seccion.to}
               end={seccion.to === '/'}
@@ -56,11 +45,9 @@ export default function BottomNav() {
               <span className="bottom-nav__text">
                 {seccion.texto}
               </span>
-
             </NavLink>
           </li>
         ))}
-
       </ul>
     </nav>
   )

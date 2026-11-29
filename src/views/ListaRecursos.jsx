@@ -44,7 +44,7 @@ export default function ListaRecursos() {
 
   return (
     <section>
-      <h1 className="h4 mb-3">Consultar Productos</h1>
+      <h1 className="h4 mb-3">Consultar Precios de Productos</h1>
 
       {/* Barra de búsqueda */}
       <div className="mb-4">
@@ -78,7 +78,7 @@ export default function ListaRecursos() {
       )}
 
       {/* Catálogo de productos */}
-      <h2 className="h5 mb-3">Productos disponibles</h2>
+      <h2 className="h5 mb-3">Algunos productos . . .</h2>
 
       {productosFiltrados.length === 0 ? (
         <Vacio texto="No se encontraron productos" />
