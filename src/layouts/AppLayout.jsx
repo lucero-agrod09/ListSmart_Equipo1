@@ -1,7 +1,8 @@
 
 import { Suspense, useEffect, useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import { onIdTokenChanged } from 'firebase/auth'
+import { useRegisterSW } from 'virtual:pwa-register/react'
 
 import { auth } from '../config/firebase'
 
@@ -10,26 +11,112 @@ import OfflineBanner from '../components/shell/OfflineBanner.jsx'
 import BottomNav from '../components/shell/BottomNav.jsx'
 import ViewErrorBoundary from '../components/shell/ViewErrorBoundary.jsx'
 import ViewSkeleton from '../components/ui/ViewSkeleton.jsx'
+import AvisoActualizacion from '../components/shell/AvisoActualizacion.jsx'
 
-// APP SHELL: mantiene la estructura responsiva de ListSmart
 export default function AppLayout() {
   const { pathname } = useLocation()
 
-  // undefined: comprobando sesión
-  // false: sin sesión o correo sin verificar
-  // true: correo verificado
   const [accesoVerificado, setAccesoVerificado] =
     useState(undefined)
 
+  const [buscando, setBuscando] = useState(false)
+  const [mensajeActualizacion, setMensajeActualizacion] =
+    useState('')
+
+  // Detectar la sesión de Firebase
   useEffect(() => {
     const cancelar = onIdTokenChanged(auth, (usuario) => {
-      setAccesoVerificado(
-        usuario?.emailVerified === true
-      )
+      setAccesoVerificado(usuario?.emailVerified === true)
     })
 
     return () => cancelar()
   }, [])
+
+  // Registrar el Service Worker una sola vez
+  const {
+    needRefresh: [hayVersionNueva, setHayVersionNueva],
+    updateServiceWorker,
+  } = useRegisterSW({
+    onRegisterError(error) {
+      console.error('Error del Service Worker:', error)
+    },
+  })
+
+  // Revisar nuevas versiones cada 5 minutos
+  useEffect(() => {
+    const intervalo = window.setInterval(async () => {
+      if (!navigator.onLine) return
+      if (!('serviceWorker' in navigator)) return
+
+      try {
+        const registro =
+          await navigator.serviceWorker.getRegistration()
+
+        await registro?.update()
+      } catch (error) {
+        console.warn('No se pudo comprobar la actualización:', error)
+      }
+    }, 5 * 60 * 1000)
+
+    return () => window.clearInterval(intervalo)
+  }, [])
+
+  // Comprobación manual desde el menú Perfil
+  async function buscarActualizaciones() {
+    if (!navigator.onLine) {
+      setMensajeActualizacion(
+        'Conéctate a Internet para buscar actualizaciones.'
+      )
+      return
+    }
+
+    if (!('serviceWorker' in navigator)) {
+      setMensajeActualizacion(
+        'Este navegador no admite Service Workers.'
+      )
+      return
+    }
+
+    setBuscando(true)
+    setMensajeActualizacion('')
+
+    try {
+      const registro =
+        await navigator.serviceWorker.getRegistration()
+
+      if (!registro) {
+        setMensajeActualizacion(
+          'Todavía no hay un Service Worker registrado.'
+        )
+        return
+      }
+
+      await registro.update()
+
+      if (registro.waiting) {
+        setHayVersionNueva(true)
+      } else {
+        setMensajeActualizacion(
+          'Búsqueda realizada. Si hay una versión nueva, aparecerá el aviso.'
+        )
+      }
+    } catch (error) {
+      console.error(error)
+      setMensajeActualizacion(
+        'No se pudo buscar la actualización.'
+      )
+    } finally {
+      setBuscando(false)
+    }
+  }
+
+  function actualizarAhora() {
+    updateServiceWorker(true)
+  }
+
+  function actualizarDespues() {
+    setHayVersionNueva(false)
+  }
 
   return (
     <div
@@ -39,73 +126,35 @@ export default function AppLayout() {
           : 'app-shell app-shell--sin-acceso'
       }
     >
+      {/* Encabezado en TODAS las pantallas */}
+      <AppHeader
+        verificado={accesoVerificado === true}
+        hayVersionNueva={hayVersionNueva}
+        buscando={buscando}
+        mensajeActualizacion={mensajeActualizacion}
+        buscarActualizaciones={buscarActualizaciones}
+        actualizar={actualizarAhora}
+      />
 
-      {/* ENCABEZADO */}
-      {accesoVerificado === true ? (
-
-        // Encabezado original de ListSmart
-        <AppHeader />
-
-      ) : (
-
-        // Encabezado para cuentas sin verificar
-        <header className="app-header navbar bg-white border-bottom shadow-sm">
-
-          <div className="container-fluid app-header__inner d-flex justify-content-between align-items-center flex-nowrap">
-
-            <div className="d-flex align-items-center gap-2">
-
-              <i
-                className="bi bi-check2-square fs-4"
-                style={{ color: '#168af0' }}
-              ></i>
-
-              <span
-                className="fw-bold fs-5"
-                style={{ color: '#168af0' }}
-              >
-                ListSmart
-              </span>
-
-            </div>
-
-            <Link
-              to="/perfil"
-              className="btn btn-outline-primary btn-sm"
-            >
-              <i className="bi bi-person-circle me-2"></i>
-              Mi perfil
-            </Link>
-
-          </div>
-
-        </header>
-
-      )}
-
-      {/* AVISO DE CONEXIÓN */}
       <OfflineBanner />
 
-      {/* CONTENIDO */}
       <main className="app-main container py-3">
-
         <ViewErrorBoundary key={pathname}>
-
           <Suspense fallback={<ViewSkeleton />}>
-
             <Outlet />
-
           </Suspense>
-
         </ViewErrorBoundary>
-
       </main>
 
-      {/* MENÚ LATERAL O INFERIOR */}
-      {accesoVerificado === true && (
-        <BottomNav />
-      )}
+      {/* Navegación solo para cuentas verificadas */}
+      {accesoVerificado === true && <BottomNav />}
 
+      {/* Aviso visible incluso en el login */}
+      <AvisoActualizacion
+        hayVersionNueva={hayVersionNueva}
+        actualizar={actualizarAhora}
+        despues={actualizarDespues}
+      />
     </div>
   )
 }

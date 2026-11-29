@@ -12,8 +12,8 @@ export default defineConfig({
     react(),
 
     VitePWA({
-      // Actualización automática del Service Worker
-      registerType: 'autoUpdate',
+      // Actualización del Service Worker
+      registerType: 'prompt',
 
       // Archivos adicionales
       includeAssets: [

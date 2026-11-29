@@ -32,7 +32,6 @@ body,
   padding: 0;
 }
 
-
 body {
   margin: 0;
   background: var(--fondo);
@@ -43,23 +42,17 @@ body {
    APP SHELL
 ===================================== */
 
-
 .app-shell {
   min-height: 100dvh;
-
   width: 100%;
   min-width: 0;
 
   display: grid;
-
-  grid-template-columns:
-    220px minmax(0, 1fr);
-
-  grid-template-rows:
-    auto auto minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
 
-/* Sin menú lateral: utilizar todo el ancho */
+/* Sin menú lateral */
 .app-shell--sin-acceso {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -68,15 +61,13 @@ body {
   grid-column: 1;
 }
 
-
 /* =====================================
-   ENCABEZADO
+   ENCABEZADO PRINCIPAL
 ===================================== */
 
 .bg-listasmart {
   background-color: var(--listasmart) !important;
 }
-
 
 .app-header {
   grid-column: 1 / -1;
@@ -85,22 +76,196 @@ body {
   width: 100%;
   min-width: 0;
   min-height: 70px;
+
+  overflow: visible;
 }
 
 .app-header__inner {
   width: 100%;
   max-width: none;
-
   padding: 12px 24px;
 }
 
-
 .app-header .navbar-brand {
   font-size: 1.3rem;
+  font-weight: 700;
 }
 
 /* =====================================
-   AVISO SIN CONEXION
+   DISTRIBUCIÓN DEL ENCABEZADO
+===================================== */
+
+/*
+   IZQUIERDA: Logo ListSmart
+   CENTRO: Instalar y conexión
+   DERECHA: Perfil
+*/
+
+.app-header__grid {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 8px;
+
+  width: 100%;
+}
+
+/* Logo a la izquierda */
+.app-header__grid .navbar-brand {
+  justify-self: start;
+  min-width: 0;
+
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+/* Botón instalar y estado de conexión */
+.app-header__tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  min-width: 0;
+
+  grid-column: 2;
+}
+
+/* Perfil en la esquina derecha */
+.app-header__profile {
+  grid-column: 3;
+  justify-self: end;
+  position: relative;
+
+  z-index: 1050;
+}
+
+/* Botón de Perfil */
+.app-header__profile > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  white-space: nowrap;
+}
+
+/* =====================================
+   MENÚ DESPLEGABLE DE PERFIL
+===================================== */
+
+.perfil-menu__panel {
+  position: absolute;
+
+  top: 100%;
+  right: 0;
+  left: auto;
+
+  z-index: 1100;
+
+  width: 290px;
+  max-width: calc(100vw - 24px);
+
+  background: #ffffff;
+  border: 1px solid #e1eaf3;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 24px rgba(20, 50, 90, 0.12);
+}
+
+/* Opciones del menú */
+.perfil-menu__opcion {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  width: 100%;
+
+  padding: 11px 13px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #334155;
+
+  text-align: left;
+  text-decoration: none;
+  font-size: 0.9rem;
+
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.perfil-menu__opcion i {
+  font-size: 1rem;
+}
+
+.perfil-menu__opcion:hover,
+.perfil-menu__opcion:focus-visible {
+  background: #eaf4ff;
+  color: var(--listasmart);
+}
+
+.perfil-menu__opcion:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.perfil-menu__mensaje {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   BOTÓN INSTALAR LISTSMART
+===================================== */
+
+/* Cuadro de ayuda cuando no está
+   disponible la instalación directa */
+.ayuda-instalacion-listasmart {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  z-index: 1100;
+
+  width: 270px;
+  max-width: calc(100vw - 24px);
+
+  color: #334155;
+  background: #ffffff;
+
+  border: 1px solid #d9e7f5;
+  border-radius: 12px;
+
+  box-shadow:
+    0 6px 20px rgba(20, 50, 90, 0.12);
+}
+
+/* Compatibilidad con ayuda para iOS */
+.ayuda-ios {
+  position: absolute;
+  top: 100%;
+  right: 0.75rem;
+
+  max-width: 260px;
+  z-index: 1100;
+}
+
+/* =====================================
+   AVISO SIN CONEXIÓN
 ===================================== */
 
 .shell-offline-banner {
@@ -125,7 +290,7 @@ body {
 }
 
 /* =====================================
-   MENU LATERAL - COMPUTADORA
+   MENÚ LATERAL - COMPUTADORA
 ===================================== */
 
 .bottom-nav {
@@ -133,10 +298,12 @@ body {
   grid-row: 3;
 
   position: static;
+
   width: 100%;
   height: auto;
 
   background: #ffffff;
+
   border-right: 1px solid #e1eaf3;
 }
 
@@ -214,9 +381,9 @@ body {
 }
 
 .card.shadow-sm {
-  box-shadow: 0 4px 16px rgba(
-    25, 75, 130, 0.06
-  ) !important;
+  box-shadow:
+    0 4px 16px rgba(25, 75, 130, 0.06)
+    !important;
 }
 
 /* =====================================
@@ -229,6 +396,51 @@ body {
 
 .portada-skeleton {
   min-height: 150px;
+}
+
+/* =====================================
+   AVISO DE NUEVA VERSIÓN
+===================================== */
+
+.aviso-actualizacion {
+  position: fixed;
+
+  right: 0;
+  bottom: 12px;
+
+  z-index: 1150;
+
+  width: 360px;
+  max-width: calc(100vw - 24px);
+
+  border: 1px solid #d9e7f5;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 30px rgba(0, 40, 100, 0.15);
+}
+
+.aviso-actualizacion .toast-header {
+  background: #eaf4ff;
+
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid #d9e7f5;
+}
+
+.aviso-actualizacion .toast-body {
+  padding: 14px;
+}
+
+.aviso-actualizacion .btn-primary {
+  background: var(--listasmart);
+  border-color: var(--listasmart);
+}
+
+.aviso-actualizacion .btn-primary:hover {
+  background: var(--listasmart-hover);
+  border-color: var(--listasmart-hover);
 }
 
 /* =====================================
@@ -246,6 +458,22 @@ body {
     padding: 24px !important;
   }
 
+  .app-header__inner {
+    padding: 12px 16px;
+  }
+
+  .app-header__grid {
+    column-gap: 12px;
+  }
+
+  .app-header .navbar-brand {
+    font-size: 1.15rem;
+  }
+
+  .app-header__tools {
+    gap: 6px;
+  }
+
 }
 
 /* =====================================
@@ -254,9 +482,12 @@ body {
 
 @media (max-width: 700px) {
 
+  /* APP SHELL */
   .app-shell {
     display: flex;
     flex-direction: column;
+
+    min-height: 100dvh;
 
     padding-bottom:
       calc(
@@ -265,18 +496,88 @@ body {
       );
   }
 
+  /* Pantalla de login sin barra inferior */
+  .app-shell--sin-acceso {
+    padding-bottom: 0;
+  }
+
+  /* ENCABEZADO */
   .app-header {
     min-height: 64px;
   }
 
   .app-header__inner {
-    padding: 10px 16px;
+    padding: 10px 12px;
   }
 
-  .app-header .navbar-brand {
-    font-size: 1.1rem;
+  /*
+     Primera fila:
+     ListSmart             Perfil
+
+     Segunda fila:
+           Instalar / En línea
+  */
+
+  .app-header__grid {
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 10px;
   }
 
+  /* Logo arriba a la izquierda */
+  .app-header__grid .navbar-brand {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-self: start;
+
+    font-size: 1rem;
+    margin-right: 0;
+  }
+
+  /* Perfil arriba a la derecha */
+  .app-header__profile {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: end;
+    align-self: center;
+  }
+
+  .app-header__profile > button {
+    font-size: 0.85rem;
+    padding: 7px 10px;
+  }
+
+  /* Instalar y estado de conexión abajo */
+  .app-header__tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-self: center;
+    justify-content: center;
+
+    width: 100%;
+
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Menú Perfil dentro de la pantalla */
+  .perfil-menu__panel {
+    right: 0;
+    left: auto;
+
+    width: 270px;
+    max-width: calc(100vw - 24px);
+  }
+
+  /* CONTENIDO PRINCIPAL */
   .app-main {
     flex: 1;
 
@@ -286,7 +587,9 @@ body {
     padding: 18px 14px !important;
   }
 
-  /* BARRA INFERIOR */
+  /* =====================================
+     BARRA INFERIOR
+  ===================================== */
 
   .bottom-nav {
     position: fixed;
@@ -318,7 +621,6 @@ body {
   .bottom-nav__items {
     display: flex;
     flex-direction: row;
-
     align-items: stretch;
 
     width: 100%;
@@ -331,24 +633,24 @@ body {
 
   .bottom-nav__items .nav-item {
     flex: 1 1 0;
+
     min-width: 0;
     width: auto;
   }
 
   .bottom-nav__link {
-    height: 100%;
-
     display: flex;
     flex-direction: column;
 
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    height: 100%;
 
     gap: 3px;
-
     padding: 5px 2px;
-    border-radius: 0;
 
+    border-radius: 0;
     text-align: center;
   }
 
@@ -361,9 +663,296 @@ body {
     white-space: nowrap;
   }
 
+  /* =====================================
+     AVISO DE ACTUALIZACIÓN EN CELULAR
+  ===================================== */
+
+  .aviso-actualizacion {
+    bottom:
+      calc(
+        var(--alto-nav) +
+        env(safe-area-inset-bottom) +
+        12px
+      );
+
+    width: 360px;
+    max-width: calc(100vw - 24px);
+  }
+
+  /* En login no hay barra inferior */
+  .app-shell--sin-acceso .aviso-actualizacion {
+    bottom: 12px;
+  }
+
+  /* Ayuda del botón Instalar */
+  .ayuda-instalacion-listasmart {
+    width: 260px;
+    max-width: calc(100vw - 24px);
+  }
+
 }
 
-.ayuda-ios {
-  position: absolute; top: 100%;
-  right: .75rem; max-width: 260px;
+/* =====================================
+   PANTALLAS MUY PEQUEÑAS
+===================================== */
+
+@media (max-width: 360px) {
+
+  .app-header__inner {
+    padding: 10px 8px;
+  }
+
+  .app-header__grid {
+    column-gap: 4px;
+  }
+
+  .app-header .navbar-brand {
+    font-size: 0.9rem;
+  }
+
+  .app-header__profile > button {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .perfil-menu__panel {
+    width: 250px;
+  }
+
+  .bottom-nav__text {
+    font-size: 0.6rem;
+  }
+
+}
+
+
+
+/* ==========================================
+   CORRECCIÓN FINAL DEL ENCABEZADO LISTSMART
+========================================== */
+
+/* Distribución principal */
+.app-header__grid {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  column-gap: 16px;
+  width: 100%;
+}
+
+/* ListSmart a la izquierda */
+.app-header__grid .navbar-brand {
+  grid-column: 1;
+  justify-self: start;
+  margin: 0;
+}
+
+/* Instalar en el centro */
+.app-header__tools {
+  grid-column: 2;
+  justify-self: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* En línea y Perfil juntos a la derecha */
+.app-header__right {
+  grid-column: 3;
+  justify-self: end;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Perfil es parte del grupo derecho */
+.app-header__right .app-header__profile {
+  grid-column: auto;
+  grid-row: auto;
+
+  justify-self: auto;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Menú desplegable */
+.app-header__right .perfil-menu__panel {
+  right: 0;
+  left: auto;
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+  .app-header__grid {
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  /* Logo a la izquierda */
+  .app-header__grid .navbar-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* En línea y Perfil arriba a la derecha */
+  .app-header__right {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: end;
+    gap: 7px;
+  }
+
+  /* Instalar centrado en segunda fila */
+  .app-header__tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-self: center;
+  }
+
+  .app-header__right .app-header__profile {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .app-header__right .perfil-menu__panel {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* ==========================================
+   LISTSMART - DISTRIBUCIÓN FINAL DEL HEADER
+========================================== */
+
+.app-header__grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  width: 100%;
+}
+
+/* Logo a la izquierda */
+.app-header__grid .navbar-brand {
+  grid-column: 1;
+  justify-self: start;
+  margin-right: 0;
+}
+
+/* Instalar al centro */
+.app-header__grid .app-header__tools {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* En línea y Perfil al extremo derecho */
+.app-header__grid .app-header__right {
+  grid-column: 3;
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+/* Perfil dentro del grupo derecho */
+.app-header__right .app-header__profile {
+  grid-column: auto;
+  grid-row: auto;
+  flex-shrink: 0;
+}
+
+/* Menú desplegable alineado a la derecha */
+.app-header__right .perfil-menu__panel {
+  right: 0;
+  left: auto;
+}
+
+/* ==========================================
+   VISTA MÓVIL
+========================================== */
+
+@media (max-width: 700px) {
+
+  .app-header__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  /* Logo arriba a la izquierda */
+  .app-header__grid .navbar-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* En línea y Perfil arriba a la derecha */
+  .app-header__grid .app-header__right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 7px;
+  }
+
+  /* Instalar centrado en la segunda fila */
+  .app-header__grid .app-header__tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .app-header__right .app-header__profile {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 380px) {
+  .app-header__grid {
+    column-gap: 5px;
+  }
+
+  .app-header__grid .navbar-brand {
+    font-size: 0.88rem;
+  }
+
+  .app-header__grid .app-header__right {
+    gap: 5px;
+  }
+
+  .app-header__profile > button {
+    gap: 4px !important;
+    padding: 6px;
+    font-size: 0.78rem;
+  }
 }
