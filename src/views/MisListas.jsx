@@ -149,7 +149,7 @@ export default function MisListas() {
         setSincronizando(false);
 
         setMensajeNube(
-          'Sin conexión. Tus cambios permanecen guardados en este dispositivo.'
+          'Sin conexión. Cambios pendientes para sincronizar'
         );
 
         return;
