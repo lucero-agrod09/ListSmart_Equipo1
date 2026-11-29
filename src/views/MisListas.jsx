@@ -389,9 +389,7 @@ export default function MisListas() {
 
       {/* ENCABEZADO */}
       <div className="mb-4">
-        <h1 className="fw-bold mb-2">
-          📋 Mis listas
-        </h1>
+        <h1 className="fw-bold mb-2">Mis listas</h1>
 
         <p className="text-secondary mb-0">
           Selecciona qué deseas administrar en ListSmart.
