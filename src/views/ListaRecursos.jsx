@@ -44,7 +44,7 @@ export default function ListaRecursos() {
 
   return (
     <section>
-      <h1 className="h4 mb-3">Consultar Precios de Productos</h1>
+      <h1 className="h4 mb-3">Cotizar Precios de Productos</h1>
 
       {/* Barra de búsqueda */}
       <div className="mb-4">
