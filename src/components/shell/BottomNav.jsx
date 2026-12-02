@@ -14,7 +14,7 @@ const secciones = [
   },
   {
     to: '/recursos',
-    texto: 'Productos',
+    texto: 'Cotizar',
     icono: 'bi-search'
   },
 ]
