@@ -92,10 +92,10 @@ export default defineConfig({
             ],
           },
           {
-            name: 'Nueva lista',
-            short_name: 'Crear lista',
-            description: 'Crear una nueva lista',
-            url: '/nueva-lista',
+            name: 'Productos',
+            short_name: 'Precios de productos',
+            description: 'Consultar precios de productos',
+            url: '/recursos',
             icons: [
               {
                 src: '/shortcut-96x96.png',
@@ -104,19 +104,7 @@ export default defineConfig({
               },
             ],
           },
-          {
-            name: 'Notificaciones',
-            short_name: 'Avisos',
-            description: 'Consultar notificaciones de ListSmart',
-            url: '/notificaciones',
-            icons: [
-              {
-                src: '/shortcut-96x96.png',
-                sizes: '96x96',
-                type: 'image/png',
-              },
-            ],
-          },
+
         ],
 
         // ======================================
@@ -125,14 +113,14 @@ export default defineConfig({
         screenshots: [
           {
             src: '/screenshots/escritorio.png',
-            sizes: '1918x876',
+            sizes: '1897x902',
             type: 'image/png',
             form_factor: 'wide',
             label: 'Inicio de ListSmart en computadora',
           },
           {
             src: '/screenshots/movil.png',
-            sizes: '405x720',
+            sizes: '350x781',
             type: 'image/png',
             form_factor: 'narrow',
             label: 'Inicio de ListSmart en celular',
