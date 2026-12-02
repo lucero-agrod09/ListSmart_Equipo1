@@ -132,7 +132,7 @@ export default defineConfig({
           },
           {
             src: '/screenshots/movil.png',
-            sizes: '603x870',
+            sizes: '405x720',
             type: 'image/png',
             form_factor: 'narrow',
             label: 'Inicio de ListSmart en celular',
